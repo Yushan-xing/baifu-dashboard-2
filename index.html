@@ -381,7 +381,7 @@ body.dark #map path.has{stroke:#16202f}
 .phbar .ach{height:100%;border-radius:4px}
 .phcharts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .phcharts .ptitle{text-align:center;font-size:12.5px;font-weight:600;color:var(--tx);margin-bottom:2px}
-.phchart{display:flex;align-items:flex-end;justify-content:center;gap:26px;height:330px;padding:52px 8px 6px;position:relative}
+.phchart{display:flex;align-items:flex-end;justify-content:center;gap:26px;min-height:200px;padding:8px 8px 6px;position:relative}
 .phchart .grp{display:flex;align-items:flex-end;gap:22px}
 .phchart .bar{width:46px;border-radius:6px 6px 0 0;position:relative;transition:height .35s}
 /* 顶部百分比标签：贴在柱顶上方、与相邻柱留白，避免与卡片标题/彼此重叠 */
@@ -1422,22 +1422,27 @@ function renderPh(){
       bar('短直',rSd,PHM.sd.col)+bar('GMV',rG,PHM.gmv.col)+bar('客资',rKz,PHM.kz.col)+
       '</div>';
   }).join('');
-  /* --- 对比柱图：三指标并排（固定刻度：H=100%）；H 配合 .phchart 高度，
-         保证 >100% 时顶部百分比标签仍有空间、不与卡片标题重叠 --- */
-  const H=205;
+  /* --- 对比柱图：三指标并排（H=100% 的像素基准）。
+         柱高按真实比例 p*H，不再截断压平；背景柱高度取本组最大值+留白，
+         顶部百分比标签始终在柱顶上方、不顶到卡片标题。 --- */
+  const H=160;
   const mvals={};
   ['sd','gmv','kz'].forEach(mk=>{
     const fkey=mk==='sd'?'asd':mk==='gmv'?'ag':'akz', tkey=mk==='sd'?'tsd':mk==='gmv'?'tg':'tkz';
     mvals[mk]=keys.map((k,i)=>({k:k,i:i,p:(agg[k][tkey]?agg[k][fkey]/agg[k][tkey]:0)}));
   });
-  $('phChart').innerHTML=['sd','gmv','kz'].map(mk=>
-    '<div><div class="ptitle">'+PHM[mk].nm+'达成率</div><div class="phchart axis">'+
-    mvals[mk].map(v=>{
-      const fh=Math.max(10,Math.min(v.p,1.15)*H).toFixed(1);
-      return '<div><div class="grp"><div class="bar" style="height:'+H+'px;background:var(--line2)" title="'+v.k+' '+PHM[mk].nm+'完成率 '+fmt(v.p*100,1)+'%">'+
-      '<div style="position:absolute;left:0;right:0;bottom:0;height:'+fh+'px;background:'+PH_GRAD[v.i]+';border-radius:6px 6px 0 0"></div>'+
-      '<span style="top:auto;bottom:'+(parseFloat(fh)+7).toFixed(1)+'px;left:-10px;right:-10px;color:'+(v.p<PROG/100?'var(--red)':'var(--tx)')+'">'+fmt(v.p*100,1)+'%</span></div></div>'+
-      '<div class="bname">'+v.k+'</div></div>';}).join('')+'</div></div>').join('');
+  $('phChart').innerHTML=['sd','gmv','kz'].map(mk=>{
+    /* 本组最高柱 = 真实比例最大值；背景柱略高于它，标签留 26px 空间 */
+    const mx=Math.max.apply(null,mvals[mk].map(v=>v.p));
+    const BH=Math.ceil(mx*H)+26;
+    return '<div><div class="ptitle">'+PHM[mk].nm+'达成率</div>'+
+      '<div class="phchart axis" style="height:'+(BH+34)+'px">'+
+      mvals[mk].map(v=>{
+        const fh=Math.max(8,v.p*H).toFixed(1);           // 真实比例，不截断
+        return '<div><div class="grp"><div class="bar" style="height:'+BH+'px;background:var(--line2)" title="'+v.k+' '+PHM[mk].nm+'完成率 '+fmt(v.p*100,1)+'%">'+
+        '<div style="position:absolute;left:0;right:0;bottom:0;height:'+fh+'px;background:'+PH_GRAD[v.i]+';border-radius:6px 6px 0 0"></div>'+
+        '<span style="top:auto;bottom:'+(parseFloat(fh)+7).toFixed(1)+'px;left:-10px;right:-10px;color:'+(v.p<PROG/100?'var(--red)':'var(--tx)')+'">'+fmt(v.p*100,1)+'%</span></div></div>'+
+        '<div class="bname">'+v.k+'</div></div>';}).join('')+'</div></div>';}).join('');
   /* --- 分批达成明细表 --- */
   const cell=(t,a,mkey)=>{
     const mm=PHM[mkey], p=t>0?a/t:0, gap=Math.max(0,t-a);
