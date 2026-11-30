@@ -1432,14 +1432,17 @@ function renderPh(){
     mvals[mk]=keys.map((k,i)=>({k:k,i:i,p:(agg[k][tkey]?agg[k][fkey]/agg[k][tkey]:0)}));
   });
   $('phChart').innerHTML=['sd','gmv','kz'].map(mk=>{
-    /* 本组最高柱 = 真实比例最大值；背景柱略高于它，标签留 26px 空间 */
+    /* 容器高度按本组最高柱 + 标签留白动态撑开，柱高按真实比例 p*H 不截断 */
     const mx=Math.max.apply(null,mvals[mk].map(v=>v.p));
-    const BH=Math.ceil(mx*H)+26;
+    const BH=Math.ceil(Math.max(H,mx*H))+26;
     return '<div><div class="ptitle">'+PHM[mk].nm+'达成率</div>'+
       '<div class="phchart axis" style="height:'+(BH+34)+'px">'+
       mvals[mk].map(v=>{
         const fh=Math.max(8,v.p*H).toFixed(1);           // 真实比例，不截断
-        return '<div><div class="grp"><div class="bar" style="height:'+BH+'px;background:var(--line2)" title="'+v.k+' '+PHM[mk].nm+'完成率 '+fmt(v.p*100,1)+'%">'+
+        /* 浅灰背景只画到 100% 基准线：未达标(<1)露灰表示缺口，达标(>=1)彩色盖过、不露灰 */
+        const gray = v.p<1 ? '<div style="position:absolute;left:0;right:0;bottom:0;height:'+H+'px;background:var(--line2);border-radius:6px 6px 0 0"></div>' : '';
+        return '<div><div class="grp"><div class="bar" style="height:'+BH+'px;background:transparent" title="'+v.k+' '+PHM[mk].nm+'完成率 '+fmt(v.p*100,1)+'%">'+
+        gray+
         '<div style="position:absolute;left:0;right:0;bottom:0;height:'+fh+'px;background:'+PH_GRAD[v.i]+';border-radius:6px 6px 0 0"></div>'+
         '<span style="top:auto;bottom:'+(parseFloat(fh)+7).toFixed(1)+'px;left:-10px;right:-10px;color:'+(v.p<PROG/100?'var(--red)':'var(--tx)')+'">'+fmt(v.p*100,1)+'%</span></div></div>'+
         '<div class="bname">'+v.k+'</div></div>';}).join('')+'</div></div>';}).join('');
