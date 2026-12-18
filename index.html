@@ -588,8 +588,8 @@ body.dark #map path.has{stroke:#16202f}
         </div>
         <div class="tabs">
           <button class="tab on" data-metric="asd">短直数</button>
-          <button class="tab" data-metric="ag">GMV</button>
-          <button class="tab" data-metric="akz">客资</button>
+          <button class="tab" data-metric="ag">OMO零售GMV</button>
+          <button class="tab" data-metric="akz">有效客资</button>
           <button class="tab" data-metric="exp">曝光</button>
           <button class="tab" data-metric="tk">售券数</button>
         </div>
@@ -601,7 +601,7 @@ body.dark #map path.has{stroke:#16202f}
       <!-- 右列：预警商户 → 平台分布 → 批次贡献路径 -->
       <div class="rcol">
         <div class="card warncard">
-          <div class="ch"><div><h2>预警商户<span class="qm" data-tip="<b>预警口径</b><br>按<b>大商简称</b>聚合，取短直达成率、GMV达成率、客资达成率<b>三项均低于当月时间进度</b>的商户，全量展示；<b>分平台</b>按三项平均达成率升序，商户多时右侧可下滑。<br>时间进度 = 数据截止日 ÷ 当月天数。">?</span></h2>
+          <div class="ch"><div><h2>预警商户<span class="qm" data-tip="<b>预警口径</b><br>按<b>大商简称</b>聚合，取短直达成率、OMO零售GMV达成率、有效客资达成率<b>三项均低于当月时间进度</b>的商户，全量展示；<b>分平台</b>按三项平均达成率升序，商户多时右侧可下滑。<br>时间进度 = 数据截止日 ÷ 当月天数。">?</span></h2>
             <div class="desc">按大商简称 · 三项达成率均低于时间进度 · 分平台全量</div></div>
             <div class="wtabs" id="wtabs">
               <button class="wtab on" data-p="抖音"><i class="dot" style="background:var(--dy)"></i>抖音</button>
@@ -611,11 +611,11 @@ body.dark #map path.has{stroke:#16202f}
           <div class="wscroll" id="wScroll">
           <div class="wgrp" data-grp="抖音"><div class="wgt"><i class="dot" style="background:var(--dy)"></i>抖音<em id="wgDy">—</em></div>
             <table class="wtable"><thead><tr><th>大商简称</th><th class="num">短直达成率</th>
-              <th class="num">GMV达成率</th><th class="num">客资达成率</th></tr></thead>
+              <th class="num">OMO零售GMV达成率</th><th class="num">有效客资达成率</th></tr></thead>
               <tbody id="warnBodyDy"></tbody></table></div>
           <div class="wgrp" data-grp="小红书"><div class="wgt"><i class="dot" style="background:#f2544b"></i>小红书<em id="wgXhs">—</em></div>
             <table class="wtable"><thead><tr><th>大商简称</th><th class="num">短直达成率</th>
-              <th class="num">GMV达成率</th><th class="num">客资达成率</th></tr></thead>
+              <th class="num">OMO零售GMV达成率</th><th class="num">有效客资达成率</th></tr></thead>
               <tbody id="warnBodyXhs"></tbody></table></div>
           </div>
           <div class="wmore" id="warnMore"></div>
@@ -671,7 +671,7 @@ body.dark #map path.has{stroke:#16202f}
       <div class="rank-row" id="podiums"></div>
       <section class="card">
         <div class="ch"><div><h2>商户达成速览</h2>
-          <div class="desc">一行一商户 · 短直 / GMV / 客资 · 进度 · 实际达成 · 目标 · 缺口 · 点列头 ↑↓ 排序，点商户名跳转门店明细 · 数据周期：<b id="msPeriod">—</b></div></div></div>
+          <div class="desc">一行一商户 · 短直 / OMO零售GMV / 有效客资 · 进度 · 实际达成 · 目标 · 缺口 · 点列头 ↑↓ 排序，点商户名跳转门店明细 · 数据周期：<b id="msPeriod">—</b></div></div></div>
         <div class="mstool" id="msTool">
           <span>指导教师</span><span class="msmulti" id="mm_teacher"></span>
           <span>批次</span><span class="msmulti" id="mm_ph"></span>
@@ -683,8 +683,8 @@ body.dark #map path.has{stroke:#16202f}
           <div class="wk-hd" id="msHd">
             <div>商户</div>
             <div>短直<span class="sbtn" data-k="sd" data-dir="asc" title="按短直完成率升序">↑</span><span class="sbtn" data-k="sd" data-dir="desc" title="按短直完成率降序">↓</span></div>
-            <div>GMV（万）<span class="sbtn" data-k="gmv" data-dir="asc" title="按GMV完成率升序">↑</span><span class="sbtn" data-k="gmv" data-dir="desc" title="按GMV完成率降序">↓</span></div>
-            <div>客资<span class="sbtn" data-k="kz" data-dir="asc" title="按客资完成率升序">↑</span><span class="sbtn" data-k="kz" data-dir="desc" title="按客资完成率降序">↓</span></div>
+            <div>OMO零售GMV（万）<span class="sbtn" data-k="gmv" data-dir="asc" title="按OMO零售GMV完成率升序">↑</span><span class="sbtn" data-k="gmv" data-dir="desc" title="按OMO零售GMV完成率降序">↓</span></div>
+            <div>有效客资<span class="sbtn" data-k="kz" data-dir="asc" title="按有效客资完成率升序">↑</span><span class="sbtn" data-k="kz" data-dir="desc" title="按有效客资完成率降序">↓</span></div>
           </div>
           <div id="msRows"></div>
         </div>
@@ -700,7 +700,7 @@ body.dark #map path.has{stroke:#16202f}
       </div>
       <section class="card">
         <div class="ch"><div><h2>门店 / 账号明细</h2>
-          <div class="desc">短直 / GMV / 客资 · 进度 · 实际达成 · 目标 · 缺口 · 完成率</div></div></div>
+          <div class="desc">短直 / OMO零售GMV / 有效客资 · 进度 · 实际达成 · 目标 · 缺口 · 完成率</div></div></div>
         <div style="overflow:auto">
           <table class="wk-dtbl"><thead id="msDHead"></thead><tbody id="msDBody"></tbody></table>
         </div>
@@ -712,7 +712,7 @@ body.dark #map path.has{stroke:#16202f}
       <div class="phgrid" id="phCards"></div>
       <section class="card">
         <div class="ch"><div><h2>批次达成率对比</h2>
-          <div class="desc">一期 / 二期 / 三期 · 短直 / GMV / 客资 各批次完成率</div></div></div>
+          <div class="desc">一期 / 二期 / 三期 · 短直 / OMO零售GMV / 有效客资 各批次完成率</div></div></div>
         <div class="phcharts" id="phChart"></div>
       </section>
       <section class="card">
@@ -736,8 +736,8 @@ body.dark #map path.has{stroke:#16202f}
         <span class="right">周期口径：<b id="chPeriod">—</b></span>
       </div>
       <section class="card" style="margin-bottom:16px">
-        <div class="ch"><div><h2>平台分布<span class="qm" data-tip="<b>平台分布</b><br>短直 / GMV / 客资 三项总量，按各平台拆分占比。<br>抖音=黑实（深色主题为亮白），小红书=红。">?</span></h2>
-          <div class="desc">按抖音 / 小红书 拆分 · 短直 / GMV / 客资 总量分布</div></div></div>
+        <div class="ch"><div><h2>平台分布<span class="qm" data-tip="<b>平台分布</b><br>短直 / OMO零售GMV / 有效客资 三项总量，按各平台拆分占比。<br>抖音=黑实（深色主题为亮白），小红书=红。">?</span></h2>
+          <div class="desc">按抖音 / 小红书 拆分 · 短直 / OMO零售GMV / 有效客资 总量分布</div></div></div>
         <div class="donuts3" id="chDonuts"></div>
       </section>
       <div class="chcols" id="chCols"></div>
@@ -928,8 +928,8 @@ function renderMonth(){
   /* ---- KPI 三卡：大数字=汇总表全部月份累计 + 迷你折线(各月实际) + 当月目标/完成率 ---- */
   const cards=[
     {nm:'短直达成',arr:T.sd,tgt:curTgt('tsd'),f:v=>fmt(v),unit:'个'},
-    {nm:'客资达成',arr:T.kz,tgt:curTgt('tkz'),f:v=>fmt(v),unit:'个'},
-    {nm:'GMV达成', arr:T.gmv,tgt:curTgt('tg'), f:v=>fmt(wan(v),1),unit:'万元'},
+    {nm:'有效客资达成',arr:T.kz,tgt:curTgt('tkz'),f:v=>fmt(v),unit:'个'},
+    {nm:'OMO零售GMV达成', arr:T.gmv,tgt:curTgt('tg'), f:v=>fmt(wan(v),1),unit:'万元'},
   ];
   $('mmKpis').innerHTML=cards.map((k,ki)=>{
     const p=k.tgt>0?k.arr[MICUR]/k.tgt:0, cum=k.arr.reduce((s,v)=>s+v,0);
@@ -966,8 +966,8 @@ function renderMonth(){
   /* ---- 三张分商户分月柱图 ---- */
   const defs2=[
     {key:'sd', title:'短直', unit:'单位：条',   dec:0, wan:false},
-    {key:'gmv',title:'GMV',  unit:'单位：万元', dec:1, wan:true},
-    {key:'kz', title:'客资', unit:'单位：个',   dec:0, wan:false},
+    {key:'gmv',title:'OMO零售GMV',  unit:'单位：万元', dec:1, wan:true},
+    {key:'kz', title:'有效客资', unit:'单位：个',   dec:0, wan:false},
   ];
   $('mmCharts').innerHTML=defs2.map(f=>mmBarCard(f,pool)).join('');
   /* chips 联动 */
@@ -1071,7 +1071,7 @@ function renderMDrill(pool){
     '<span class="sbtn'+(MM.dsort.k===k&&MM.dsort.dir==='desc'?' on':'')+'" data-dk="'+k+'" data-dir="desc">↓</span>';
   /* 列头：门店 | 短直(各月+环比) | 客资(各月+环比) | GMV(各月+环比) */
   let html='<tr><th rowspan="2" style="text-align:left">门店名称</th>';
-  [['sd','短直'],['kz','客资'],['gmv','GMV（万）']].forEach(([k,label])=>{
+  [['sd','短直'],['kz','有效客资'],['gmv','OMO零售GMV（万）']].forEach(([k,label])=>{
     html+='<th colspan="'+(sel.length+1)+'" class="grp">'+head(k,label)+'</th>';
   });
   html+='</tr><tr>'+['sd','kz','gmv'].map(k=>sel.map(mi=>'<th class="sub">'+MLAB[mi]+'</th>').join('')+'<th>环比</th>').join('')+'</tr>';
@@ -1136,8 +1136,8 @@ const MSDET = (()=>{ const m={};
   return m; })();
 const MCONF = {
   sd :{t:'tsd', a:'asd', label:'短直', fmt:n=>fmt(n)},
-  gmv:{t:'tg',  a:'ag',  label:'GMV',  fmt:n=>fmt(wan(n),1)+'万'},
-  kz :{t:'tkz', a:'akz', label:'客资', fmt:n=>fmt(n)}};
+  gmv:{t:'tg',  a:'ag',  label:'OMO零售GMV',  fmt:n=>fmt(wan(n),1)+'万'},
+  kz :{t:'tkz', a:'akz', label:'有效客资', fmt:n=>fmt(n)}};
 const msRate = (t,a) => t>0 ? a/t : 0;
 const msPct  = p => (p*100).toFixed(1)+'%';
 const msRateCls = p => p>1?'r-over':(p>=0.7?'r-hi':(p<0.3?'r-low':'r-mid'));
@@ -1287,7 +1287,7 @@ function renderMs(){
   const cfgs=[
     {title:'当月短直数量排行', key:'asd', fmt:n=>fmt(n)},
     {title:'当月OMO零售GMV排行', key:'ag', fmt:n=>fmt(wan(n),1)+'万'},
-    {title:'当月客资数量排行', key:'akz', fmt:n=>fmt(n)}];
+    {title:'当月有效客资数量排行', key:'akz', fmt:n=>fmt(n)}];
   $('podiums').innerHTML = cfgs.map(cfg=>{
     const top=[...list].sort((x,y)=>y[cfg.key]-x[cfg.key]).slice(0,3);
     const medals=[{cls:'silver',rank:'2',m:top[1]},{cls:'gold',rank:'1',m:top[0]},{cls:'bronze',rank:'3',m:top[2]}];
@@ -1364,10 +1364,10 @@ function renderMsDrill(){
     '<span class="sbtn" data-k="'+k+'" data-dir="asc" title="按'+label+'完成率升序">↑</span>'+
     '<span class="sbtn" data-k="'+k+'" data-dir="desc" title="按'+label+'完成率降序">↓</span></th>';
   $('msDHead').innerHTML='<tr><th style="min-width:190px">门店名称</th><th style="min-width:150px">账号名称</th>'+
-    hd('sd',sdLabel)+hd('kz','客资')+hd('gmv','GMV（万）')+'</tr>';
+    hd('sd',sdLabel)+hd('kz','有效客资')+hd('gmv','OMO零售GMV（万）')+'</tr>';
   /* 同步下钻页顶部说明文字的指标名 */
   const desc=document.querySelector('#viewMsDrill .ch .desc');
-  if(desc) desc.textContent=sdLabel+' / GMV / 客资 · 进度 · 实际达成 · 目标 · 缺口 · 完成率';
+  if(desc) desc.textContent=sdLabel+' / OMO零售GMV / 有效客资 · 进度 · 实际达成 · 目标 · 缺口 · 完成率';
   document.querySelectorAll('#msDHead .sbtn').forEach(b=>b.onclick=()=>{
     const k=b.dataset.k, dir=b.dataset.dir;
     MSDS = (MSDS.k===k&&MSDS.dir===dir) ? {k:null,dir:'asc'} : {k:k,dir:dir};
@@ -1413,8 +1413,8 @@ const PH_COLS = ['#2e7cf6','#7aa7ef','#b9d0f6'];   /* 一期深 → 三期浅 */
 const PH_GRAD = ['#9dc3fa','#5b9bff','#2e7cf6'];  /* 批次渐变：一期浅 → 二期中 → 三期深 */
 const PHM = {
   sd :{nm:'短直',col:'#2e7cf6',f:a=>fmt(a),        ft:t=>fmt(t)},
-  gmv:{nm:'GMV', col:'#7c6cf2',f:a=>fmt(wan(a),1)+'万', ft:t=>fmt(wan(t),0)+'万'},
-  kz :{nm:'客资',col:'#17b978',f:a=>fmt(a),        ft:t=>fmt(t)}
+  gmv:{nm:'OMO零售GMV', col:'#7c6cf2',f:a=>fmt(wan(a),1)+'万', ft:t=>fmt(wan(t),0)+'万'},
+  kz :{nm:'有效客资',col:'#17b978',f:a=>fmt(a),        ft:t=>fmt(t)}
 };
 function phAgg(){
   const m={};
@@ -1446,7 +1446,7 @@ function renderPh(){
       (low>=2?'<span class="phtag">预警</span>':'')+
       '<span class="phplat" title="按门店数统计的平台构成">'+plat+'</span></div>'+
       '<div class="phmeta">大商 <b>'+a.ms.size+'</b> · 门店 <b>'+a.st.size+'</b> · 账号 <b>'+a.n+'</b></div>'+
-      bar('短直',rSd,PHM.sd.col)+bar('GMV',rG,PHM.gmv.col)+bar('客资',rKz,PHM.kz.col)+
+      bar('短直',rSd,PHM.sd.col)+bar('OMO零售GMV',rG,PHM.gmv.col)+bar('有效客资',rKz,PHM.kz.col)+
       '</div>';
   }).join('');
   /* --- 对比柱图：三指标并排（H=100% 的像素基准）。
@@ -1487,7 +1487,7 @@ function renderPh(){
     return {s: arr.length?arr.map(x=>x.n).join(' · '):'—',
       t: arr.length?arr.map(x=>x.n+' '+fmt(wan(x.ag),1)+'万').join(' / '):'—'}; };
   $('phHead').innerHTML='<tr><th>批次</th><th>账号 / 门店</th>'+
-    '<th>短直</th><th>GMV</th><th>客资</th><th>TOP3 大商（GMV）</th></tr>';
+    '<th>短直</th><th>OMO零售GMV</th><th>有效客资</th><th>TOP3 大商（OMO零售GMV）</th></tr>';
   const tot=keys.reduce((s,k)=>{const a=agg[k];
     s.asd+=a.asd;s.tsd+=a.tsd;s.ag+=a.ag;s.tg+=a.tg;s.akz+=a.akz;s.tkz+=a.tkz;s.n+=a.n;s.stc+=a.st.size;return s;},
     {asd:0,tsd:0,ag:0,tg:0,akz:0,tkz:0,n:0,stc:0});
@@ -1509,7 +1509,7 @@ function renderPh(){
 }
 $('csvBtn').onclick = () => {
   const rs = filtered();
-  const head = ['大商简称','门店名称','指导老师','城市','省份','平台','批次','短直目标','短直达成','客资目标','客资达成','GMV目标','GMV达成'];
+  const head = ['大商简称','门店名称','指导老师','城市','省份','平台','批次','短直目标','短直达成','有效客资目标','有效客资达成','OMO零售GMV目标','OMO零售GMV达成'];
   const lines = [head.join(',')].concat(rs.map(r=>[r.ms,r.sn,r.t,r.city,r.prov,r.plat,r.ph,r.tsd,r.asd,r.tkz,r.akz,r.tg,r.ag]
     .map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')));
   const blob = new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
@@ -1587,7 +1587,8 @@ const _d = new Date(P.asOf+'T00:00:00');
 const PROG = _d.getDate()/new Date(_d.getFullYear(),_d.getMonth()+1,0).getDate()*100;
 const TIPS = {
   '短直':'<b>短直口径</b><br>短直 =【增】短-有效条数 +【增】直-有效场次',
-  'GMV':'<b>GMV 口径</b><br>美的品牌提供数据。',
+  'GMV':'<b>OMO零售GMV 口径</b><br>美的品牌提供数据。',
+  'OMO零售GMV':'<b>OMO零售GMV 口径</b><br>美的品牌提供数据。',
   '客资':'<b>客资口径</b><br>美的品牌提供数据。',
   '有效客资':'<b>有效客资</b><br>按客资等级 M0-M3 合计（M0、M3 均按初始等级计入）。底表提供 M0-M3 四列后自动分级展示。',
   '有效短视频数量':'<b>有效短视频数量</b><br>取【增】短-有效条数（口袋AI口径）；底表无该列时回退为短直数。',
@@ -1635,12 +1636,13 @@ function kpiCards(rs){
   const mArr=[S('m0'),S('m1'),S('m2'),S('m3')];
   const mTot=mArr.reduce((a,b)=>a+b,0);
   const kzA=hasM&&mTot>0?mTot:S('akz');
+  /* 顺序（用户 2026-12-18 指定）：短直 / OMO零售GMV / 有效客资 */
   return [
-    {nm:'有效客资',ic:'◉',bg:'rgba(23,185,120,.12)',c:'#17b978',a:kzA,t:S('tkz'),unit:'个',sp:P.trend.kz,
-      seg:(hasM&&mTot>0)?{arr:mArr,total:mTot}:null},
     {nm:'短直',ic:'↗',bg:'rgba(46,124,246,.12)',c:'#2e7cf6',
       a:S('asd'),t:S('tsd'),unit:'条',sp:P.trend.sd},
-    {nm:'GMV',ic:'¥',bg:'rgba(124,108,242,.12)',c:'#7c6cf2',a:wan(S('ag')),t:wan(S('tg')),unit:'万元',w:1,sp:P.trend.gmv},
+    {nm:'OMO零售GMV',ic:'¥',bg:'rgba(124,108,242,.12)',c:'#7c6cf2',a:wan(S('ag')),t:wan(S('tg')),unit:'万元',w:1,sp:P.trend.gmv},
+    {nm:'有效客资',ic:'◉',bg:'rgba(23,185,120,.12)',c:'#17b978',a:kzA,t:S('tkz'),unit:'个',sp:P.trend.kz,
+      seg:(hasM&&mTot>0)?{arr:mArr,total:mTot}:null},
   ];
 }
 function renderKPI(rs){
@@ -1769,14 +1771,14 @@ function renderMap(rs0){
       const n=el.dataset.n, a=agg[n];
       const t=$('tip');
       t.innerHTML = '<b>'+n+'</b><br>'+(a?
-        '账号 '+a.cnt+' · 短直 '+fmt(a.asd)+'<br>客资 '+fmt(a.akz)+' · GMV '+fmt(wan(a.ag),1)+'万<br>曝光 '+fmt(a.exp)+' · 售券 '+fmt(a.tk):'暂无数据');
+        '账号 '+a.cnt+' · 短直 '+fmt(a.asd)+'<br>有效客资 '+fmt(a.akz)+' · OMO零售GMV '+fmt(wan(a.ag),1)+'万<br>曝光 '+fmt(a.exp)+' · 售券 '+fmt(a.tk):'暂无数据');
       t.style.display='block'; t.style.left=(e.clientX+14)+'px'; t.style.top=(e.clientY+14)+'px';
     };
     el.onmouseleave = ()=>$('tip').style.display='none';
     el.onclick = ()=>{ if(Z.moved) return; drillTo(el.dataset.n); };
   });
   applyZoom();
-  const label={asd:'短直数',ag:'GMV',akz:'客资',exp:'曝光',tk:'售券数'}[metric];
+  const label={asd:'短直数',ag:'OMO零售GMV',akz:'有效客资',exp:'曝光',tk:'售券数'}[metric];
   $('mapLegend').innerHTML = '<span>指标：<b style="color:var(--tx2)">'+label+'</b></span>'+
     '<span><i style="background:#dce4ef"></i>无数据</span>'+
     [0.2,0.45,0.7,1].map(t=>'<span><i style="background:'+heatColor(t)+'"></i>'+fmt(mx*t*t,0)+'</span>').join('')+
@@ -1853,7 +1855,7 @@ function renderProv(rs,gj){
   svg.querySelectorAll('path').forEach(el=>{
     el.onmousemove = e=>{ if(Z.drag) return;
       const k=el.dataset.k, a=k?agg[k]:null, t=$('tip');
-      t.innerHTML='<b>'+el.dataset.n+'</b><br>'+(a?'账号 '+a.cnt+' · 短直 '+fmt(a.asd)+'<br>客资 '+fmt(a.akz)+' · GMV '+fmt(wan(a.ag),1)+'万<br>曝光 '+fmt(a.exp)+' · 售券 '+fmt(a.tk):'暂无数据');
+      t.innerHTML='<b>'+el.dataset.n+'</b><br>'+(a?'账号 '+a.cnt+' · 短直 '+fmt(a.asd)+'<br>有效客资 '+fmt(a.akz)+' · OMO零售GMV '+fmt(wan(a.ag),1)+'万<br>曝光 '+fmt(a.exp)+' · 售券 '+fmt(a.tk):'暂无数据');
       t.style.display='block'; t.style.left=(e.clientX+14)+'px'; t.style.top=(e.clientY+14)+'px'; };
     el.onmouseleave=()=>$('tip').style.display='none';
     el.onclick=()=>{ if(Z.moved||!el.dataset.k) return;
@@ -1861,7 +1863,7 @@ function renderProv(rs,gj){
       MS.ccity=S.ccity; render(); };   /* 地图筛选栏已无「所在城市」下拉，不再回显 */
   });
   applyZoom();
-  const label={asd:'短直数',ag:'GMV',akz:'客资',exp:'曝光',tk:'售券数'}[metric];
+  const label={asd:'短直数',ag:'OMO零售GMV',akz:'有效客资',exp:'曝光',tk:'售券数'}[metric];
   $('mapLegend').innerHTML='<span><b style="color:var(--tx2)">'+DR.name+'</b> · 指标 '+label+'</span>'+
     '<span><i style="background:#dce4ef"></i>无数据</span>'+
     (S.ccity?'<span style="color:var(--blue);font-weight:600">已选城市：'+NCITY(S.ccity)+'（再次点击取消）</span>':'')+
@@ -1932,7 +1934,7 @@ $('zRange').oninput = e=>zoomAt(parseFloat(e.target.value)/Z.k,VW/2,VH/2);
 $('zReset').onclick = zoomReset;
 $('zBJ').onclick    = ()=>focusProv('北京',5);
 
-/* 平台分布：三个圆环图（账号数 / GMV / 客资），各按抖音·小红书拆分 */
+/* 平台分布：三个圆环图（账号数 / OMO零售GMV / 有效客资），各按抖音·小红书拆分 */
 function donutSVG(keys, vals, total){
   const R=44,r=31,C=48,rad=(R+r)/2,circ=2*Math.PI*rad,sw=R-r;
   let off=0, seg='<circle cx="'+C+'" cy="'+C+'" r="'+rad+'" fill="none" stroke="var(--panel2)" stroke-width="'+sw+'"/>';
@@ -1955,8 +1957,8 @@ function renderDonut(rs, elId){
   const keys=Object.keys(m).sort((a,b)=>m[b].cnt-m[a].cnt);
   const defs=[
     {t:'短直',f:'asd',unit:'条',dv:v=>fmt(v)},
-    {t:'GMV',  f:'ag', unit:'万元',dv:v=>fmt(wan(v),1)},
-    {t:'客资',  f:'akz',unit:'个',dv:v=>fmt(v)},
+    {t:'OMO零售GMV',  f:'ag', unit:'万元',dv:v=>fmt(wan(v),1)},
+    {t:'有效客资',  f:'akz',unit:'个',dv:v=>fmt(v)},
   ];
   el.innerHTML = defs.map(d=>{
     const vals=keys.map(k=>m[k][d.f]), tot=vals.reduce((a,b)=>a+b,0);
@@ -2020,7 +2022,7 @@ function renderChannel(){
     const a=byPlat[p];
     const rSd=rate(a.asd,a.tsd), rG=rate(a.ag,a.tg), rKz=rate(a.akz,a.tkz);
     const topKey = p==='抖音' ? 'ag' : 'asd';
-    const topTitle = p==='抖音' ? 'TOP5 商户（GMV / 万元）' : 'TOP5 商户（短直 / 条）';
+    const topTitle = p==='抖音' ? 'TOP5 商户（OMO零售GMV / 万元）' : 'TOP5 商户（短直 / 条）';
     const topArr = Object.keys(a.mer).map(m=>({m, v:a.mer[m][topKey]})).sort((x,y)=>y.v-x.v).slice(0,5);
     const mx = topArr.length?topArr[0].v:1;
     const topHtml = topArr.map((o,i)=>{
@@ -2039,8 +2041,8 @@ function renderChannel(){
         '<div class="desc">'+a.cnt+' 账号 · '+a.st.size+' 门店 · '+Object.keys(a.mer).length+' 商户</div></div></div></div>'+
       '<div class="chsec"><div class="chst"><b>三指标达成</b><span>实际 / 目标 · 缺口</span></div>'+
         '<div class="chm3">'+chMetricCell('短直',rSd,a.asd,a.tsd,n=>fmt(n))+
-        chMetricCell('GMV',rG,a.ag,a.tg,n=>fmt(wan(n),1)+'万')+
-        chMetricCell('客资',rKz,a.akz,a.tkz,n=>fmt(n))+'</div></div>'+
+        chMetricCell('OMO零售GMV',rG,a.ag,a.tg,n=>fmt(wan(n),1)+'万')+
+        chMetricCell('有效客资',rKz,a.akz,a.tkz,n=>fmt(n))+'</div></div>'+
       '<div class="chsec"><div class="chst"><b>流量与转化</b><span>当月累计</span></div>'+
         '<div class="chflow"><div><div class="ck">账号</div><div class="cv">'+a.cnt+'</div></div>'+
         '<div><div class="ck">曝光</div><div class="cv">'+fmt(wan(a.exp),1)+' 万</div></div>'+
@@ -2059,7 +2061,7 @@ function renderChannel(){
     rcell(rate(a.asd,a.tsd))+rcell(rate(a.ag,a.tg))+rcell(rate(a.akz,a.tkz))+
     '<td>'+fmt(wan(a.exp),1)+'万</td><td>'+fmt(a.tk)+'</td></tr>';
   $('chHead').innerHTML='<tr><th>平台</th><th>账号</th><th>门店</th><th>商户</th>'+
-    '<th>短直完成率</th><th>GMV完成率</th><th>客资完成率</th><th>曝光</th><th>售券</th></tr>';
+    '<th>短直完成率</th><th>OMO零售GMV完成率</th><th>有效客资完成率</th><th>曝光</th><th>售券</th></tr>';
   const tot={cnt:0,st:new Set(),mer:new Set(),asd:0,tsd:0,ag:0,tg:0,akz:0,tkz:0,exp:0,tk:0};
   rs.forEach(r=>{ tot.cnt++; tot.st.add(r.code+'|'+r.sc); tot.mer.add(r.ms);
     tot.asd+=r.asd||0; tot.tsd+=r.tsd||0; tot.ag+=r.ag||0; tot.tg+=r.tg||0;
