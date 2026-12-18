@@ -312,11 +312,11 @@ body.dark #map path.has{stroke:#16202f}
 .ring-cell{display:inline-flex;align-items:center;gap:6px}
 .ring-val{font-weight:700;font-variant-numeric:tabular-nums}
 /* 商户达成速览（周报版式：一行一商户 + 三格进度 / 实际达成） */
-.wk-hd{display:grid;grid-template-columns:170px repeat(3,minmax(0,1fr));gap:18px;padding:9px 16px;
+.wk-hd{display:grid;grid-template-columns:170px repeat(4,minmax(0,1fr));gap:18px;padding:9px 16px;
   font-size:11.5px;color:var(--tx3);border-bottom:1px solid var(--line);background:var(--panel2)}
 .wk-hd>div{display:flex;align-items:center;gap:5px}
 .wk-hd .sbtn,.wk-dtbl th .sbtn{display:inline-flex;align-items:center;vertical-align:middle;font-size:11px;line-height:16px}
-.wk-row{display:grid;grid-template-columns:170px repeat(3,minmax(0,1fr));gap:18px;padding:12px 16px;
+.wk-row{display:grid;grid-template-columns:170px repeat(4,minmax(0,1fr));gap:18px;padding:12px 16px;
   border-bottom:1px solid var(--line2);align-items:start}
 .wk-row:hover{background:var(--panel2)}
 .wk-row:last-child{border-bottom:none}
@@ -324,7 +324,7 @@ body.dark #map path.has{stroke:#16202f}
    表格区作为独立滚动区（双向滚动）：表头在区内吸顶、首列左右冻结；
    卡片标题 .ch 与筛选栏 #msTool 仍在页面层吸顶。 */
 .ms-xscroll{overflow:auto;max-height:calc(100vh - 220px);position:relative;border-radius:7px}
-.ms-xscroll .wk-hd,.ms-xscroll .wk-row{min-width:1160px}
+.ms-xscroll .wk-hd,.ms-xscroll .wk-row{min-width:1340px}
 .ms-xscroll .wk-hd>div:first-child,.ms-xscroll .wk-row>div:first-child{
   position:sticky;left:0;z-index:3;background:var(--panel);box-shadow:1px 0 0 var(--line2)}
 .ms-xscroll .wk-hd>div:first-child{z-index:5;background:var(--panel2)}
@@ -671,7 +671,7 @@ body.dark #map path.has{stroke:#16202f}
       <div class="rank-row" id="podiums"></div>
       <section class="card">
         <div class="ch"><div><h2>商户达成速览</h2>
-          <div class="desc">一行一商户 · 短直 / GMV / 客资 · 进度 · 实际达成 · 目标 · 缺口 · 点列头 ↑↓ 排序，点商户名跳转门店明细 · 数据周期：<b id="msPeriod">—</b></div></div></div>
+          <div class="desc">一行一商户 · 短直 / GMV / 客资 / 直播场次 · 进度 · 实际达成 · 目标 · 缺口 · 点列头 ↑↓ 排序，点商户名跳转门店明细 · 数据周期：<b id="msPeriod">—</b></div></div></div>
         <div class="mstool" id="msTool">
           <span>指导教师</span><span class="msmulti" id="mm_teacher"></span>
           <span>批次</span><span class="msmulti" id="mm_ph"></span>
@@ -685,6 +685,7 @@ body.dark #map path.has{stroke:#16202f}
             <div>短直<span class="sbtn" data-k="sd" data-dir="asc" title="按短直完成率升序">↑</span><span class="sbtn" data-k="sd" data-dir="desc" title="按短直完成率降序">↓</span></div>
             <div>GMV（万）<span class="sbtn" data-k="gmv" data-dir="asc" title="按GMV完成率升序">↑</span><span class="sbtn" data-k="gmv" data-dir="desc" title="按GMV完成率降序">↓</span></div>
             <div>客资<span class="sbtn" data-k="kz" data-dir="asc" title="按客资完成率升序">↑</span><span class="sbtn" data-k="kz" data-dir="desc" title="按客资完成率降序">↓</span></div>
+            <div>直播场次<span class="sbtn" data-k="live" data-dir="asc" title="按直播场次升序">↑</span><span class="sbtn" data-k="live" data-dir="desc" title="按直播场次降序">↓</span></div>
           </div>
           <div id="msRows"></div>
         </div>
@@ -1124,8 +1125,9 @@ const inSel = (arr,v) => !arr.length || arr.indexOf(v)>=0;   /* 多选包含判�
 let MSDS = {k:null, dir:'asc'};   /* 下钻页排序状态 */
 let MS_CUR = null, MS_DRILL = {det:[], st:0};
 const MERCHANTS = (()=>{ const m={};
-  P.rows.forEach(r=>{ const a=m[r.ms]||(m[r.ms]={t:r.t,ms:r.ms,tsd:0,tkz:0,tg:0,asd:0,akz:0,ag:0});
-    a.tsd+=r.tsd; a.tkz+=r.tkz; a.tg+=r.tg; a.asd+=r.asd; a.akz+=r.akz; a.ag+=r.ag; });
+  P.rows.forEach(r=>{ const a=m[r.ms]||(m[r.ms]={t:r.t,ms:r.ms,tsd:0,tkz:0,tg:0,asd:0,akz:0,ag:0,live:0,esd:0});
+    a.tsd+=r.tsd; a.tkz+=r.tkz; a.tg+=r.tg; a.asd+=r.asd; a.akz+=r.akz; a.ag+=r.ag;
+    a.live+=(r.live||0); a.esd+=(r.esd||0); });
   return Object.values(m); })();
 const MSDET = (()=>{ const m={};
   P.rows.forEach(r=>{ (m[r.ms]||(m[r.ms]=[])).push({
@@ -1249,8 +1251,9 @@ function merchantsAgg(){
   if(!MSS.teacher.length && !MSS.ph.length && !MSS.ms.length && !MSS.plat.length) return MERCHANTS;
   const m={};
   msRowsFiltered().forEach(r=>{
-    const a=m[r.ms]||(m[r.ms]={t:r.t,ms:r.ms,tsd:0,tkz:0,tg:0,asd:0,akz:0,ag:0});
-    a.tsd+=r.tsd; a.tkz+=r.tkz; a.tg+=r.tg; a.asd+=r.asd; a.akz+=r.akz; a.ag+=r.ag; });
+    const a=m[r.ms]||(m[r.ms]={t:r.t,ms:r.ms,tsd:0,tkz:0,tg:0,asd:0,akz:0,ag:0,live:0,esd:0});
+    a.tsd+=r.tsd; a.tkz+=r.tkz; a.tg+=r.tg; a.asd+=r.asd; a.akz+=r.akz; a.ag+=r.ag;
+    a.live+=(r.live||0); a.esd+=(r.esd||0); });
   return Object.values(m);
 }
 /* 商户明细（按同样的多选条件过滤账号，保证下钻与列表一致） */
@@ -1261,6 +1264,7 @@ function msList(){
   list.sort((a,b)=>{
     let va,vb;
     if(s.k==='avg'){ va=msAvg(a); vb=msAvg(b); }
+    else if(s.k==='live'){ va=a.live||0; vb=b.live||0; }   /* 直播场次无目标，按场次数排序 */
     else { const cf=MCONF[s.k]; va=msRate(a[cf.t],a[cf.a]); vb=msRate(b[cf.t],b[cf.a]); }
     return s.dir==='asc' ? va-vb : vb-va;
   });
@@ -1298,7 +1302,9 @@ function renderMs(){
     const det=msDet(m.ms), st=new Set(det.map(x=>x.sc)).size;
     return '<div class="wk-row"><div><span class="wk-mnm" data-ms="'+m.ms+'">▸ '+m.ms+'</span>'+
       '<div class="wk-minfo">'+m.t+' · '+st+'店 / '+det.length+'号</div></div>'+
-      wkCell('sd', [m.asd,m.tsd])+wkCell('gmv',[m.ag,m.tg])+wkCell('kz',[m.akz,m.tkz])+'</div>';
+      wkCell('sd', [m.asd,m.tsd])+wkCell('gmv',[m.ag,m.tg])+wkCell('kz',[m.akz,m.tkz])+
+      '<div class="wk-card"><div class="wk-track" style="background:transparent"></div>'+
+      '<div class="wk-foot"><span class="wk-rate-txt" style="font-size:13px;color:var(--tx)"><b>'+fmt(m.live||0)+'</b> 场</span></div></div>'+'</div>';
   }).join('') || '<div style="padding:24px;text-align:center;color:var(--tx3)">无数据</div>';
   $('msCnt').textContent='共 '+list.length+' 家商户';
   syncSortBtns('#msHd',MSS.sort);
